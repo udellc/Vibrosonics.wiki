@@ -20,8 +20,10 @@ The `Oscil` object class has some useful methods for modifying and accessing wav
 
 would change the table values in `aSin1` to reflect a wave with a frequency of 50Hz, changing it from the table default of 440Hz and into a frequency much more suitable for creating vibrations.
 
-The other important method used is the `next()` function, which allows for traversing and mutating the next value in the `Oscil` wave table. This is used to modify amplitude/volume levels at a particular table index. Overall volume adjustment of a wave is accomplished by modifying these values using `next()` in the program loop.
+The other important method used is the `next()` function, which allows for traversing to and mutating the next indexed value in the `Oscil` wave table. This is used to modify amplitude/volume levels at a particular table index. Overall volume adjustment of a wave is accomplished by repeatedly modifying these values using `next()` in the program loop.
 
 ### New Program Flow
 
 It is important to note that Mozzi changes the standard control flow of an Arduino program from its default two `setup()` and `loop()` functions by functionally splitting `loop()` into two related loops. These two new functions are `updateControl()` and `updateAudio()`. Thus, the Mozzi `audioHook()` function will be the only remaining piece of code in `loop()`.`audioHook()` is effectively a wrapper for Mozzi's own two loop functions as well as its implicit functions responsible for output to the hardware.
+
+The purpose of utilizing these two loops rather than one is to spread the labor when it comes to modifying `Oscil` amplitude values using `next()`. Mozzi functions by repeatedly filling a ring buffer at a very fast `AUDIO_RATE` of over 16000hz. 
