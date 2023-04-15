@@ -1,12 +1,12 @@
 **Getting Started With Development**
 * [Setting Up](https://github.com/udellc/Vibrosonics/wiki/Setting-Up)
-* [Key Concepts](https://github.com/udellc/Vibrosonics/wiki/ArduinoFFT)
+* [Key Concepts](https://github.com/udellc/Vibrosonics/wiki/Key-Concepts)
 
 **External Library Overview**
 * [ArduinoFFT](https://github.com/udellc/Vibrosonics/wiki/ArduinoFFT)
-* [Mozzi](https://github.com/udellc/Vibrosonics/wiki/ArduinoFFT)
+* [Mozzi](https://github.com/udellc/Vibrosonics/wiki/Mozzi)
 
 **Vibrosonics Program Details**
-* [Program Overview](https://github.com/udellc/Vibrosonics/wiki/ArduinoFFT)
-* [Functions](https://github.com/udellc/Vibrosonics/wiki/ArduinoFFT)
-* [Global Variables](https://github.com/udellc/Vibrosonics/wiki/ArduinoFFT)
+* [Program Overview](https://github.com/udellc/Vibrosonics/wiki/Program-Overview)
+* [Functions](https://github.com/udellc/Vibrosonics/wiki/Functions)
+* [Global Variables](https://github.com/udellc/Vibrosonics/wiki/Global-Variables)
