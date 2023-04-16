@@ -20,7 +20,7 @@ The `Oscil` object class has some useful methods for modifying and accessing wav
 
 would alter the table values in `aSin1` to reflect a wave with a frequency of 50Hz, changing it from the table default of 440Hz and into a frequency much more suitable for creating vibrations.
 
-The other important method used is the `next()` function, which simply returns the next value in the `Oscil` wave table. This is used to modify amplitude/volume levels for the output. The volume adjustment of the output wave in our program is accomplished by repeatedly doing arithmetic using these values accessed through `next()` in the program loop. For example,
+The other important method used is the `.next()` function, which simply returns the next value in the `Oscil` wave table. This is used to modify amplitude/volume levels for the output. The volume adjustment of the output wave in our program is accomplished by repeatedly doing arithmetic using these values accessed through `.next()` in the program loop. For example,
 
 `carrier = 2 * aSin1.next();`
 
@@ -32,7 +32,7 @@ is a line of code wherein the carrier (output) wave amplitude value for this loo
 
 It is important to note that Mozzi changes the standard control flow of an Arduino program from its default two `setup()` and `loop()` functions by functionally splitting `loop()` into two separate-but-related loops. These two new loops are functions called `updateControl()` and `updateAudio()`. As a result, the Mozzi `audioHook()` function will be the only remaining piece of code in the typical arduino `loop()` function.`audioHook()` is effectively a wrapper for Mozzi's `updateAudio()` loop and its implicit functions responsible for output to the hardware.
 
-The purpose of utilizing these two loops rather than one is to spread the labor when it comes to calculating `Oscil` amplitude values using `next()`. Mozzi outputs audio signal data by repeatedly filling a ring buffer at a very fast `AUDIO_RATE` of over 16000hz. This data in question is the return value of `updateAudio()`. The second loop of `updateControl()` runs at a much slower `CONTROL_RATE` for heavier control code that would be infeasible to place in `updateAudio()` due to hardware limitations. 
+The purpose of utilizing these two loops rather than one is to spread the labor when it comes to calculating `Oscil` amplitude values using `.next()`. Mozzi outputs audio signal data by repeatedly filling a ring buffer at a very fast `AUDIO_RATE` of over 16000hz. This data in question is the return value of `updateAudio()`. The second loop of `updateControl()` runs at a much slower `CONTROL_RATE` for heavier control code that would be infeasible to place in `updateAudio()` due to hardware limitations. 
  
 ![image](https://user-images.githubusercontent.com/63334472/232298623-fca37124-9029-4c30-a30e-139a820a0eca.png)
 
