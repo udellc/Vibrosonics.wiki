@@ -8,7 +8,7 @@
 
 ### Constructing the Output
 
-To begin creating custom audio output, one must first emulate a sound wave. This can be accomplished by declaring an `Oscil` object, which can then be loaded with a wave table. A wave table is simply an array of integer values that represent the amplitude data of a wave. They can be thought of as the Y-values of a sinusoidal wave plotted on an X/Y graph. The array values cover a singular period of the wave, and there are a number of different preset tables for different wave shapes. Note that the values in these tables range from -127 to 127, meaning that the volume of a generated wave is limited to this range. This is important to keep in mind for later on.
+To begin creating custom audio output, one must first emulate a sound wave. This can be accomplished by declaring an `Oscil` object, which can then be loaded with a wave table. A wave table is simply an array of integer values that represent the amplitude data of a wave. They can be thought of as the Y-values of a sinusoidal wave plotted on an X/Y graph. As the program loops, each indexed array value becomes an output value, which is how the wave as a whole gets output over (a very short amount of) time. The array values cover a singular period of the wave, and there are a number of different preset tables for different wave shapes. Note that the values in these tables range from -127 to 127, meaning that the amplitude/volume scale of a generated wave is limited to this range. This is important to keep in mind for later on.
 
 For this program, basic sine wave tables are used. The declaration of a basic `Oscil` object named `aSin1` containing a sine wave looks like this: 
 
@@ -18,12 +18,21 @@ The `Oscil` object class has some useful methods for modifying and accessing wav
 
 `aSin1.setFreq(50);`
 
-would change the table values in `aSin1` to reflect a wave with a frequency of 50Hz, changing it from the table default of 440Hz and into a frequency much more suitable for creating vibrations.
+would alter the table values in `aSin1` to reflect a wave with a frequency of 50Hz, changing it from the table default of 440Hz and into a frequency much more suitable for creating vibrations.
 
-The other important method used is the `next()` function, which allows for traversing to and mutating the next indexed value in the `Oscil` wave table. This is used to modify amplitude/volume levels at a particular table index. Overall volume adjustment of a wave is accomplished by repeatedly modifying these values using `next()` in the program loop.
+The other important method used is the `next()` function, which simply returns the next value in the `Oscil` wave table. This is used to modify amplitude/volume levels for the output. The volume adjustment of the output wave in our program is accomplished by repeatedly doing arithmetic using these values accessed through `next()` in the program loop. For example,
+
+`carrier = 2 * aSin1.next();`
+
+is a line of code wherein the carrier (output) wave amplitude value for this loop cycle would be equal to the result of `aSin1`'s next index value multiplied by two. Recall, however, that the amplitude of any given point on a wave must remain between -127 and 127. When this limit is exceeded, it is necessary to use left bit-wise operations (and not normal division, as will be explained later) to keep the result within the acceptable range while maintaining the shape of the wave. This is a common occurrence in this project as the the carrier used in the Vibrosonics code is generally going to be the sum of several waves (a process called additive synthesis).
+
+
 
 ### New Program Flow
 
-It is important to note that Mozzi changes the standard control flow of an Arduino program from its default two `setup()` and `loop()` functions by functionally splitting `loop()` into two related loops. These two new functions are `updateControl()` and `updateAudio()`. Thus, the Mozzi `audioHook()` function will be the only remaining piece of code in `loop()`.`audioHook()` is effectively a wrapper for Mozzi's own two loop functions as well as its implicit functions responsible for output to the hardware.
+It is important to note that Mozzi changes the standard control flow of an Arduino program from its default two `setup()` and `loop()` functions by functionally splitting `loop()` into two separate-but-related loops. These two new loops are functions called `updateControl()` and `updateAudio()`. As a result, the Mozzi `audioHook()` function will be the only remaining piece of code in the typical arduino `loop()` function.`audioHook()` is effectively a wrapper for Mozzi's `updateAudio()` loop and its implicit functions responsible for output to the hardware.
 
-The purpose of utilizing these two loops rather than one is to spread the labor when it comes to modifying `Oscil` amplitude values using `next()`. Mozzi functions by repeatedly filling a ring buffer at a very fast `AUDIO_RATE` of over 16000hz. 
+The purpose of utilizing these two loops rather than one is to spread the labor when it comes to calculating `Oscil` amplitude values using `next()`. Mozzi outputs audio signal data by repeatedly filling a ring buffer at a very fast `AUDIO_RATE` of over 16000hz. This data in question is the return value of `updateAudio()`. The second loop of `updateControl()` runs at a much slower `CONTROL_RATE` for heavier control code that would be infeasible to place in `updateAudio()` due to hardware limitations. 
+ 
+![image](https://user-images.githubusercontent.com/63334472/232297893-12170232-2b8a-4e6c-85c4-1b5467d24232.png)
+
