@@ -34,5 +34,6 @@ It is important to note that Mozzi changes the standard control flow of an Ardui
 
 The purpose of utilizing these two loops rather than one is to spread the labor when it comes to calculating `Oscil` amplitude values using `next()`. Mozzi outputs audio signal data by repeatedly filling a ring buffer at a very fast `AUDIO_RATE` of over 16000hz. This data in question is the return value of `updateAudio()`. The second loop of `updateControl()` runs at a much slower `CONTROL_RATE` for heavier control code that would be infeasible to place in `updateAudio()` due to hardware limitations. 
  
-![image](https://user-images.githubusercontent.com/63334472/232297893-12170232-2b8a-4e6c-85c4-1b5467d24232.png)
+![image](https://user-images.githubusercontent.com/63334472/232298623-fca37124-9029-4c30-a30e-139a820a0eca.png)
+
 
