@@ -16,7 +16,7 @@ Unfortunately, the platform package for the ESP32 is not native to Arduino. To i
 
 *File -> Preferences*
 
-and then under settings, there is an option for "Additional boards manager URLs." Copy and paste the following link into the text box:
+and under settings, there is an option for "Additional boards manager URLs." Copy and paste the following link into the text box:
 
 https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
 (If the link stops working at some point in the future, check [here](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html) to see if it's potentially changed.)
