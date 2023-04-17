@@ -1,6 +1,7 @@
 **Getting Started With Development**
 * [Setting Up](https://github.com/udellc/Vibrosonics/wiki/Setting-Up)
 * [Key Concepts](https://github.com/udellc/Vibrosonics/wiki/Key-Concepts)
+* [Links & Resources](https://github.com/udellc/Vibrosonics/wiki/Links-&-Resources)
 
 **External Library Overview**
 * [ArduinoFFT](https://github.com/udellc/Vibrosonics/wiki/ArduinoFFT)
