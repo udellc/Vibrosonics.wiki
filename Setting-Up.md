@@ -68,5 +68,11 @@ Now, use your favorite text editor (*very* preferably with a find and replace al
 
 
 ### IDE Use
-WIP
+Using the Arduino IDE is fairly simple. It is similar to most other software IDEs, except that this one allows for flashing (uploading your code to) the plugged-in hardware.
+
+- Clicking the check-mark button in the upper-left pressing CONTROL + R will compile the code.
+- Clicking the right-facing arrow button in the upper-left or pressing CONTROL + U will both compile the code and flash it to the hardware.
+
+![image](https://user-images.githubusercontent.com/63334472/234099092-b2be5439-e544-4384-8f8c-de9c07dc6d5b.png)
+
 
