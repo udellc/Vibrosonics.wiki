@@ -33,4 +33,6 @@ Because the ArduinoFFT library is used for this specific process in the program,
 
 # Digital Audio Processing Basics
 
-[link](https://stackoverflow.com/questions/4364823/how-do-i-obtain-the-frequencies-of-each-value-in-an-fft)
+- Sampling rate
+- Window size
+- Frequency Bins & Math
