@@ -30,3 +30,7 @@ To work around this, a fast Fourier transform (commonly referred to as an FFT) i
 Wikipedia once again provides a good illustration. As can be seen in the resulting bottom graph, it is now easy to determine which sound frequencies were present in the signal and at what volumes.
 
 Because the ArduinoFFT library is used for this specific process in the program, it is not strictly necessary to have a full in-depth understanding of the math behind FFTs. However, it may be highly helpful to do some additional research on audio signal processing depending on what characteristics of sound one may wish to examine (such as a centroid's relation to the brightness of a sound).
+
+# Digital Audio Processing Basics
+
+[link](https://stackoverflow.com/questions/4364823/how-do-i-obtain-the-frequencies-of-each-value-in-an-fft)
