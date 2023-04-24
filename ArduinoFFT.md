@@ -5,7 +5,7 @@ This page covers the usage of the ArduinoFFT library in the Vibrosonics program 
 The ArduinoFFT library operates on two arrays essential to FFT processing: `vReal[]` and `vImag[]`.
 
 `vReal[]`:
-- This array contains the real components of the FFT calculation results, which is amplitude data at frequency indexes (e.g. the value at index 40 of `vReal[]` would be the amplitude/magnitude of whichever frequency bin was at index 40 component of the input).
+- This array contains the real components of the FFT calculation results, which is amplitude data at frequency indexes (e.g. the value at index 40 of `vReal[]` would be the amplitude/magnitude of whichever frequency bin was at index 40 of the input).
 - The information from this array is what is used from the FFT results at the time of writing.
 
 `vImag[]`:
@@ -39,7 +39,7 @@ FFT.ComplexToMagnitude();
 
 - `DCRemoval()` removes the DC term from the rest of the signal. The DC term is a 0th frequency component of the input which contains the average of all the amplitude values in the sampling window, but this value can interfere with FFT calculations by diluting them.
 - `Windowing()` applies a window function to the input, which is a mathematical function that alters sample data most prominently at the beginning and end of the window and tapers off towards the middle. This is to ensure a relatively smooth transition amplitude between sample windows, as harsh transitions can cause audio issues. `FFT_WIN_TYP_HAMMING` refers to the type of window function used, which is a [Hamming](https://en.wikipedia.org/wiki/Window_function#Hann_and_Hamming_windows) window in this case. Different window presets are available as part of the ArduinoFFT library and can be seen on their github page.
--`Compute()` does magical FFT calculations.
+- `Compute()` does magical FFT calculations.
 - `ComplexToMagnitude()` are more magical FFT calculations that leave `vReal[]` with the desired frequency band and magnitude pairs.
 
 This is the extent of which ArduinoFFT is used in the program. The library does contain some other functions that could potentially be helpful for certain audio signal analysis situations, but documentation is sparse, so some digging through their github may be required to figure out how exactly they work and what they do.
