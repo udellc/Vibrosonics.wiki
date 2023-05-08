@@ -9,5 +9,5 @@
 
 **Vibrosonics Program Details**
 * [Program Overview](https://github.com/udellc/Vibrosonics/wiki/Program-Overview)
-* [Functions](https://github.com/udellc/Vibrosonics/wiki/Code-Documentation)
+* [Code Documentaion](https://github.com/udellc/Vibrosonics/wiki/Code-Documentation)
 * [Global Variables](https://github.com/udellc/Vibrosonics/wiki/Global-Variables)
