@@ -2,7 +2,7 @@ This page is intended to give a higher-level overview of the program flow and ke
 
 # General Program Functionality
 
-This section describes at a very high level what the processes that the program is executing. Keep in mind that the actual logical flow of the program differs somewhat from the more intuitive order presented below.
+This section describes at a very high level what tasks the program is accomplishing. Keep in mind that the actual logical flow of the program differs somewhat from the more intuitive order presented below.
 
 1. The program listens for audio signal input, and fills the window array with data. Some filtering is applied to discard garbage inputs.
 2. Fast Fourier Transforms are performed on the window to convert the raw time domain amplitude data to a frequency domain. This is in preparation for further analysis.
