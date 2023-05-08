@@ -76,19 +76,19 @@ Given a sampling rate of 8192Hz, this will allow for accurate analysis of a digi
 Lets compare two different window sizes: 256, and 512.
 
 For time precision:
-```
-(Window Size / Sampling Rate) gives a measure of what length of time each data point in the FFT will represent.
 
+(Window Size / Sampling Rate) gives a measure of what length of time each data point in the FFT will represent.
+```
 512 / 8196 = ~0.062s
 256 / 8196 = ~0.031s
-
+```
 As can be seen, a smaller window size gives more smaller and therefore more precise time slices in FFT operations.
-```
+
 Conversely, for frequency precision:
-```
+
 (Max digital frequency / Number of bins) gives a measure of how large each frequency range is in each frequency bin in the post-FFT window array. 
 Recall that the max digital frequency is half of the sampling rate, and the number of frequency bins is half of the window size.
-
+```
 (8196 / 2) / (512 / 2) = 4096 / 256 = 16Hz
 4096 / 128 = 32Hz
 ```
