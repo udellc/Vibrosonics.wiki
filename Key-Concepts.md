@@ -70,31 +70,27 @@ The sections below describe several key numerical values that are very helpful t
 
 Lets do a bit of basic math to demonstrate some of the concepts described above:
 
-```
+
 Given a sampling rate of 8192Hz, this will allow for accurate analysis of a digital signal with pitches up to 8192 / 2 = 4096Hz.
 
 Lets compare two different window sizes: 256, and 512.
 
 For time precision:
-
+```
 (Window Size / Sampling Rate) gives a measure of what length of time each data point in the FFT will represent.
 
 512 / 8196 = ~0.062s
 256 / 8196 = ~0.031s
 
 As can be seen, a smaller window size gives more smaller and therefore more precise time slices in FFT operations.
-
+```
 Conversely, for frequency precision:
-
+```
 (Max digital frequency / Number of bins) gives a measure of how large each frequency range is in each frequency bin in the post-FFT window array. 
 Recall that the max digital frequency is half of the sampling rate, and the number of frequency bins is half of the window size.
 
 (8196 / 2) / (512 / 2) = 4096 / 256 = 16Hz
 4096 / 128 = 32Hz
-
-Thus, with a window size of 512, the FFT results in 256 bins that represent a frequency range of 16Hz each, going all the way up to 4096Hz. 
-With a window size of 256, the result is instead 128 bins with a range of 32Hz each. 
-As can be seen, with a larger window size, there are more bins with a tighter frequency range per bin, allowing for a more specific pinpointing
-of amplitude data at a particular frequency. Thus, this is of a higher frequency resolution.
-
 ```
+Thus, with a window size of 512, the FFT results in 256 bins that represent a frequency range of 16Hz each, going all the way up to 4096Hz. With a window size of 256, the result is instead 128 bins with a range of 32Hz each. As can be seen, with a larger window size, there are more bins with a tighter frequency range per bin, allowing for a more specific pinpointing of amplitude data at a particular frequency. Thus, this is of a higher frequency resolution.
+
