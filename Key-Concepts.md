@@ -25,8 +25,8 @@ An essential point to keep in mind when working with frequency is that the frequ
 Virtually all real sound is more complex than the simple sine wave displayed earlier. This is because they are the result of any number of simpler waves summed together, which can make viewing certain aspects of the audio signal (such as the amplitude of a particular frequency component) difficult.
 
 <p float="center">
-  <img src="https://user-images.githubusercontent.com/63334472/233787262-6ede85c8-d58e-402d-aa46-51703202872c.png" width="500" height="450"/>
-  <img src="https://user-images.githubusercontent.com/63334472/233787308-d0cba67c-22f1-4e6a-b26d-09441d27cdd7.png" width="500" height="450"/> 
+  <img src="https://user-images.githubusercontent.com/63334472/233787262-6ede85c8-d58e-402d-aa46-51703202872c.png" width="400" height="300"/>
+  <img src="https://user-images.githubusercontent.com/63334472/233787308-d0cba67c-22f1-4e6a-b26d-09441d27cdd7.png" width="400" height="300"/> 
 </p>
 
 To work around this, a fast Fourier transform (commonly referred to as an FFT) is applied to the signal. Putting it shortly, this is a mathematical operation that converts the signal from its time domain to a frequency domain. The resulting data is, when graphed, a frequency to amplitude plot rather than the time to amplitude plots shown earlier. 
