@@ -24,7 +24,7 @@ An essential point to keep in mind when working with frequency is that the frequ
 
 Virtually all real sound is more complex than the simple sine wave displayed earlier. This is because they are the result of any number of simpler waves summed together, which can make viewing certain aspects of the audio signal (such as the amplitude of a particular frequency component) difficult.
 
-<p float="center">
+<p align="center">
   <img src="https://user-images.githubusercontent.com/63334472/233787262-6ede85c8-d58e-402d-aa46-51703202872c.png" width="400" height="300"/>
   <img src="https://user-images.githubusercontent.com/63334472/233787308-d0cba67c-22f1-4e6a-b26d-09441d27cdd7.png" width="400" height="300"/> 
 </p>
@@ -42,6 +42,59 @@ Because the ArduinoFFT library is used for this specific process in the program,
 
 # Digital Audio Processing Basics
 
-- Sampling rate
-- Window size
-- Frequency Bins & Math
+The sections below describe several key numerical values that are very helpful to understand when it comes to processing digital audio.
+
+## Sampling Rate
+
+* Sampling rate is the measure of how many audio samples are being taken within the span of 1 second in order to form a digital signal. 
+* Because higher frequencies have smaller periods, a higher audio sampling rate is needed to reconstruct them digitally.
+* Something crucial to note is that the [Nyquist-Shannon Theorem](https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem) dictates that an audio signal can be perfectly reconstructed when the audio sampling rate is over double that of the highest frequency to be reconstructed. For instance, to ensure perfect capture of a signal with frequencies/pitch up to 20,000Hz, the sampling rate must be over that of 40,000Hz.
+* For the purposes of this project, the sampling rate should be a power of 2 for calculation simplicity.
+
+## Window Size
+
+* Captured audio signal information is stored within a window (an array, in this application) of a predetermined length. For instance, a window size of 512 would mean there are 512 audio samples per window.
+* Digital audio analysis (FFTs and the like) thus takes place on a window-to-window basis.
+* The size of the window has tradeoffs. A larger window allows for greater frequency resolution, but poorer time resolution. Think of it as having more precise frequency measurements for less precise time measurements, or the other way around. [This resource](https://support.ircam.fr/docs/AudioSculpt/3.0/co/Window%20Size.html) explains the more in-depth math behind this well.
+* After an FFT has been performed on an audio window, the first half the window contains frequency bins. The second half are negative values that are not used for analysis.
+* The window size should be made a power of 2 in this application for calculation simplicity.
+
+
+## Frequency Bins
+
+* A frequency bin is a set range of frequencies, the range of which is determined by the window size.
+* Frequency bins are the result of FFT analysis on a window array, and comprise the first half of the array. Thus, the number of bins is equal to half of the window size.
+* Each array index is a single frequency bin, and contains the average amplitude (volume) of sound for the range of frequencies represented by the bin.
+
+## An Example
+
+Lets do a bit of basic math to demonstrate some of the concepts described above:
+
+```
+Given a sampling rate of 8192Hz, this will allow for accurate analysis of a digital signal with pitches up to 8192 / 2 = 4096Hz.
+
+Lets compare two different window sizes: 256, and 512.
+
+For time precision:
+
+(Window Size / Sampling Rate) gives a measure of what length of time each data point in the FFT will represent.
+
+512 / 8196 = ~0.062s
+256 / 8196 = ~0.031s
+
+As can be seen, a smaller window size gives more smaller and therefore more precise time slices in FFT operations.
+
+Conversely, for frequency precision:
+
+(Max digital frequency / Number of bins) gives a measure of how large each frequency range is in each frequency bin in the post-FFT window array. 
+Recall that the max digital frequency is half of the sampling rate, and the number of frequency bins is half of the window size.
+
+(8196 / 2) / (512 / 2) = 4096 / 256 = 16Hz
+4096 / 128 = 32Hz
+
+Thus, with a window size of 512, the FFT results in 256 bins that represent a frequency range of 16Hz each, going all the way up to 4096Hz. 
+With a window size of 256, the result is instead 128 bins with a range of 32Hz each. 
+As can be seen, with a larger window size, there are more bins with a tighter frequency range per bin, allowing for a more specific pinpointing
+of amplitude data at a particular frequency. Thus, this is of a higher frequency resolution.
+
+```
