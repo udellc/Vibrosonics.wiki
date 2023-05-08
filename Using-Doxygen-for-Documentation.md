@@ -4,7 +4,7 @@ This page covers the basics of setting up and using Doxygen with the project fil
 
 # Installation
 
-Technically, the most sophisticated and powerful way to use Doxygen is from the command line. However, the learning curve is significantly lower with Doxygen's Doxywizard GUI, so this page will cover the use of Doxygen with Doxywizard.
+Technically, the most sophisticated and powerful way to use Doxygen is from the command line. However, in-depth Doxygen knowledge is not necessary for the scope of this project, and the learning curve is significantly lower with Doxygen's Doxywizard GUI, so this page will cover the use of Doxygen with Doxywizard.
 
 You can download and install Doxygen under the [downloads](https://www.doxygen.nl/download.html) page on the Doxygen website. Scroll down to "Sources and Binaries" for a simple executable file with its own installer. Run it and you're done!
 
