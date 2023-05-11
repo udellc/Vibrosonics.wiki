@@ -4,7 +4,7 @@ Adafruit already has [some instructions](https://learn.adafruit.com/adafruit-huz
 
 # ESP32 Drivers
 
-You will need the CP2104 USB driver, which can be downloaded [here](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads) (you may need to enable pop-ups). Download the non-universal windows drivers for a clickable executable.
+You will need the CP2104 USB driver, which can be downloaded [here](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads) (you may need to enable pop-ups). Download the **non**-universal windows drivers for a clickable executable.
 
 # Arduino IDE
 
