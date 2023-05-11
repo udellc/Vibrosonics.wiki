@@ -25,7 +25,7 @@ arduinoFFT FFT = arduinoFFT(vReal, vImag, FFT_WIN_SIZE, SAMPLE_FREQ);
 
 Before the next function calls, make sure the sampled audio signal data is loaded into vReal[], and that vImag[] is zeroed for calculations.
 ```
-// ~inside of a recursive loop, wherein 'i' an the iterator and spans the width of both arrays:
+// ~inside of a recursive loop, wherein 'i' is an iterator and spans the width of both arrays:
 vReal[i] = (float)sample;
 vImag[i] = 0;
 ```
