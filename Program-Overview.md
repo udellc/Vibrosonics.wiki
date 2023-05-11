@@ -2,20 +2,26 @@ This page is intended to give a higher-level overview of the program flow and ke
 
 # General Program Functionality
 
-This section describes at a very high level what tasks the program is accomplishing. Keep in mind that the actual logical flow of the program differs somewhat from the more intuitive order presented below.
+This section describes at a very high level what the program is accomplishing. Keep in mind that the actual logical flow of the program differs somewhat from the more intuitive order presented below and some steps related to fine-tuning are missing. But, this is effectively how audio data is pipelined through the program.
 
-1. The program listens for audio signal input, and then fills the window array with data. Some filtering is applied to discard garbage inputs.
-2. Fast Fourier Transforms are performed on the window to convert the raw time domain amplitude data to a frequency domain. This is in preparation for further analysis.
-3. An algorithm searches for major amplitude peaks in the FFT data. 
-4. The frequencies at which the major peaks occur and respective amplitude values are noted.
-5. The frequency peaks are used to determine the count and frequency values of slices used in the "breadslicer," which determines which frequencies (slices) are to be used in the output for this window. This is where the vibrational frequencies used are determined.
-6. The output waveforms have their frequencies set to reflect that of the slices. The amplitude values are mapped to their respective slices at their relative magnitudes.
-7. The output waveforms are added together into a singular wave, and that wave is output.
+After initializing necessary values in `setup()`:
+
+1. **Sampling:** The program listens for audio signal input, and then fills the window array `vReal[]` with data. Some filtering is applied to discard garbage inputs.
+2. **FFT calculations:** Fast Fourier Transform functions from the ArduinoFFT library are applied to the window to convert the raw time domain amplitude data to a set of frequency bins. This is in preparation for further analysis.
+3. **Analysis:** An "breadslicer" algorithm scans through the FFT bins in the recorded window. The breadslicer is essentially a set number (given by DEFAULT_NUM_WAVES) of "slices," a.k.a Mozzi output waveforms, that will be added together to form the final carrier waveform and outputted audio signal. These slices each represent a different frequency component of the output (e.g. slice 0 might be 12Hz, slice 1 25Hz, slice 2 42Hz, and so on). The the frequency bins are associated to a particular slice based on their relative frequency range to that of the slices. For instance, a bin with a low frequency range will be associated with a lower slice. The specific numbers depend on chosen options in the implementation. For each slice, the amplitude value of every bin associated with it is averaged and used in the next step.
+5. **Mapping to the output waves:** The average amplitude values for each slice are placed in an `amplitudeGains[]` array, whose indexes each correspond to a slice. These values are then used to modify the amplitudes of their respective output waveforms/slices, with some tuning involved.
+6. **Additive synthesis and output:** The output waveforms are added together into a singular carrier wave, and that wave is output as an audio signal to the transducer.
+
+![image](https://github.com/udellc/Vibrosonics/assets/63334472/c5ec4b1e-25b7-46ac-ac7b-51c65a3a61af)
+
 
 # Program Flow
 
-After running through `setup()` and going into the `audioHook()` contained in the Arduino `loop()`, the program can effectively be thought of as running two nearly concurrent loops: updateControl() and updateAudio().
+After running through `setup()` and going into the `audioHook()` contained in the default Arduino `loop()`, the program can effectively be thought of as running two nearly concurrent loops: `updateControl()` and `updateAudio()`. All non-initialization related code is run in those two loops, and the vast majority of it is in the former.
 
 ## updateControl()
 
-* Inside of this loop is where nearly all of the code is run. Reading in an audio signal, applying FFT calculations, identifying major frequency components of the input signal, amplitude smoothing, and mapping the volume-frequency pairs to output values all occur at different steps of this loop.
+* The purpose of this loop is to contain the all code that modifies the amplitude multipliers and frequency for every additive synthesis component (waveforms) in `updateAudio()` that constitute the final carrier wave.
+* Therefore, the inside of this loop is where nearly all of the code is run. Steps 1-5 of the overview and more all take place in this loop. Hence, it is significantly more costly than `updateAudio()`, and it runs at a frequency defined by `CONTROL_RATE` at 64Hz, which is significantly lower than the 32768Hz of `updateAudio()`.
+
+* The aforementioned steps do not all occur sequentially in a single iteration of the loop, however. In order to reduce processor load and prevent clicking noises, only some functions are run during each walk through the loop. Which functions get called are determined by 
