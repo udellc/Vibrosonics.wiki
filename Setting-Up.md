@@ -60,7 +60,7 @@ Now, use your favorite text editor (*very* preferably with a find and replace al
 
 - In *~\arduinoFFT\src\arduinoFFT.h* and  *~\arduinoFFT\src\arduinoFFT.cpp*, find all instances of `double` and replace them with `float`. Processing power overhead was a potential concern in the project, so this was done for efficiency reasons.
 
-- **Optional Step if Developing Stereo Output, not needed otherwise**: In *~\Mozzi-master\audio_config.h*, comment #define AUDIO_CHANNELS MONO, and un-comment #define AUDIO_CHANNELS STEREO to match the image below. This is to allow for control of the output of both stereo audio channels in the program.
+- **Optional step for developing stereo output, as of the time of writing, this is not needed**: In *~\Mozzi-master\audio_config.h*, comment #define AUDIO_CHANNELS MONO, and un-comment #define AUDIO_CHANNELS STEREO to match the image below. This is to allow for control of the output of both stereo audio channels in the program.
 <p align="center">
 
   <img width="597" height="80" src="https://user-images.githubusercontent.com/63334472/232584039-59d92d84-159a-42ba-ab8c-2f4c17b05f1d.png">
