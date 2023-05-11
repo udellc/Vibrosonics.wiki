@@ -17,7 +17,7 @@ After initializing necessary values in `setup()`:
   <img src="https://github.com/udellc/Vibrosonics/assets/63334472/c5ec4b1e-25b7-46ac-ac7b-51c65a3a61af">
 </p>
 
-The above image illustrates the raw concept of the breadslicer. Do remember that, as stated earlier, groups of frequency bins are generally associated with any given slice, not just one.
+The above image illustrates the raw concept of the breadslicer. Do remember that, as stated earlier, groups of frequency bins are generally associated with any given slice, not just one. Additionally, the numbers are used for the sake of example, so they are not necessarily completely accurate to what may occur.
 
 # Program Flow
 
