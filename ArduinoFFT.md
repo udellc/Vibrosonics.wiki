@@ -2,6 +2,8 @@ This page covers the usage of the ArduinoFFT library in the Vibrosonics program 
 
 [ArduinoFFT](https://github.com/kosme/arduinoFFT) is the library used to perform fast Fourier transformations on the audio signal being received as input. The purpose of this library is described under the key concepts page.
 
+# What Does it Do?
+
 The ArduinoFFT library operates on two arrays essential to FFT processing: `vReal[]` and `vImag[]`.
 
 `vReal[]`:
