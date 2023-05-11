@@ -1,6 +1,6 @@
 This page is intended to assist with the software side of setting up a development environment to work on Vibrosonics.
 
-Adafruit already has a [tutorial](https://learn.adafruit.com/adafruit-huzzah32-esp32-feather/using-with-arduino-ide) on how to get started with using the Arduino IDE to program onto the ESP32 as part of their documentation. You may choose to follow this, or the steps consolidated below, which are essentially the same.
+Adafruit already has [some instructions](https://learn.adafruit.com/adafruit-huzzah32-esp32-feather/using-with-arduino-ide) on how to get started with using the Arduino IDE to program onto the ESP32 as part of their documentation. You may choose to follow this, or the steps consolidated below, which are essentially the same.
 
 # ESP32 Drivers
 
