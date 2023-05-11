@@ -84,7 +84,7 @@ For time precision:
 512 / 8196 = ~0.062s
 256 / 8196 = ~0.031s
 ```
-As can be seen, a smaller window size gives more smaller and therefore more precise time slices in FFT operations.
+As can be seen, a smaller window size gives more smaller and therefore more precise time slices for each window array index in FFT operations.
 
 Conversely, for frequency precision:
 
@@ -94,5 +94,4 @@ Recall that the max digital frequency is half of the sampling rate, and the numb
 (8196 / 2) / (512 / 2) = 4096 / 256 = 16Hz
 4096 / 128 = 32Hz
 ```
-Thus, with a window size of 512, the FFT results in 256 bins that represent a frequency range of 16Hz each, going all the way up to 4096Hz. With a window size of 256, the result is instead 128 bins with a range of 32Hz each. As can be seen, with a larger window size, there are more bins with a tighter frequency range per bin, allowing for a more specific pinpointing of amplitude data at a particular frequency. Thus, this is of a higher frequency resolution.
-
+Thus, with a window size of 512, the FFT results in 256 bins that represent a frequency range of 16Hz each, going all the way up to 4096Hz. With a window size of 256, the result is instead 128 bins with a range of 32Hz each. As can be seen, with a larger window size, there are more bins with a tighter frequency range per bin, allowing for a more specific pinpointing of amplitude data at a particular frequency. 
