@@ -48,7 +48,7 @@ The sections below describe several key numerical values that are very helpful t
 
 * Sampling rate is the measure of how many audio samples are being taken within the span of 1 second in order to form a digital signal. 
 * Because higher frequencies have smaller periods, a higher audio sampling rate is needed to reconstruct them digitally.
-* Something crucial to note is that the [Nyquist-Shannon Theorem](https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem) dictates that an audio signal can be perfectly reconstructed when the audio sampling rate is over double that of the highest frequency to be reconstructed. For instance, to ensure perfect capture of a signal with frequencies/pitch up to 20,000Hz, the sampling rate must be over that of 40,000Hz.
+* To build off of the last point, the [Nyquist-Shannon Theorem](https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem) dictates that an audio signal can be perfectly reconstructed when the audio sampling rate is over double that of the highest frequency to be reconstructed. For instance, to ensure perfect capture of a signal with frequencies/pitch up to 20,000Hz, the sampling rate must be over that of 40,000Hz.
 * For the purposes of this project, the sampling rate should be a power of 2 for calculation simplicity.
 
 ## Window Size
