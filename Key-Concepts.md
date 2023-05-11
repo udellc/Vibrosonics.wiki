@@ -64,7 +64,7 @@ The sections below describe several key numerical values that are very helpful t
 
 * A frequency bin represents a set range of frequencies, the range of which is determined by the window size and sampling rate.
 * Frequency bins are the result of FFT analysis on a window array, and comprise the first half of the array. Thus, the number of bins is equal to half of the window size.
-* Post FFT operations, each window array index represents a single frequency bin, and contains the average amplitude (volume) of sound for the range of frequencies represented by the bin.
+* Post FFT operations, each window array index represents a single frequency bin which contains the average amplitude (volume) of sound for the range of frequencies represented by the bin.
 * The range of a frequency bin in a given FFT result can be determined through dividing the highest frequency measurable by the sampling rate by half of the window size. Each bin represents a frequency step between 0 and the highest measured frequency, and the frequency range of the bin can be considered the size of the steps.
 
 
