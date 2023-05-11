@@ -18,7 +18,7 @@ This program revolves heavily around modifying the amplitude values in the outpu
 
 # What Can be Done?
 
-If this issue occurs, there are several of things that can be tried to improve results.
+If this issue occurs, there are several things that can be tried to improve results.
 
 * **Make the code as efficient as possible.** This may be easier said than done, but despite the ESP32 being relatively powerful microcontroller, the program is up against the wall in processing power. Having to read in and analyze audio as much as possible in real time on top of having to run the already inherently costly Mozzi sound synthesis can make for a delicate balancing act. Code efficiency is actually a common enough issue with the Mozzi library that they have a [help page](https://sensorium.github.io/Mozzi/learn/hints/) with some tips on writing efficient code on their library site.
 * **Try lowering Mozzi's** `CONTROL_RATE`**.** `CONTROL_RATE` determines how often all the analysis code in `updateControl()` is run, so this can lighten processor load and potentially solve buffer underflow issues. However, keep in mind that because `updateControl()` contains the analysis functions and the mapping of their results to the output, lowering `CONTROL_RATE` will make the software less responsive to incoming audio. Lowering `CONTROL_RATE` by a significant amount can be helpful for debugging, but in the final product, it is desireable to use the highest `CONTROL_RATE` the processor can handle.
