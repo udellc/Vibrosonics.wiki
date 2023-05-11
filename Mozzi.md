@@ -32,8 +32,10 @@ is a line of code wherein the carrier (output) wave amplitude value for this loo
 
 It is important to note that Mozzi changes the standard control flow of an Arduino program from its default two `setup()` and `loop()` functions by functionally splitting `loop()` into two separate-but-related loops. These two new loops are functions called `updateControl()` and `updateAudio()`. As a result, the Mozzi `audioHook()` function will be the only remaining piece of code in the typical arduino `loop()` function.`audioHook()` is effectively a wrapper for Mozzi's `updateAudio()` loop and its implicit functions responsible for output to the hardware.
 
-The purpose of utilizing these two loops rather than one is to spread the labor when it comes to calculating `Oscil` amplitude values using `.next()`. Mozzi outputs audio signal data by repeatedly filling a ring buffer at a very fast `AUDIO_RATE` of over 16000hz. This data in question is the return value of `updateAudio()`. The second loop of `updateControl()` runs at a much slower `CONTROL_RATE` for heavier control code that would be infeasible to place in `updateAudio()` due to hardware limitations. 
+The purpose of utilizing these two loops rather than one is to spread the labor when it comes to calculating `Oscil` amplitude values using `.next()`. Mozzi outputs audio signal data by repeatedly filling a ring buffer at a very fast `AUDIO_RATE` of over 32000hz. This data in question is the return value of `updateAudio()`. The second loop of `updateControl()` runs at a much slower `CONTROL_RATE` for heavier control code that would be infeasible to place in `updateAudio()` due to hardware limitations. 
  
 ![image](https://user-images.githubusercontent.com/63334472/232298623-fca37124-9029-4c30-a30e-139a820a0eca.png)
 
-
+## updateControl()
+* This loop should contain anything that makes active modifications to the variables used to calculate the output wave values in `updateAudio()`.
+* In the case of this particular project, this includes: taking audio samples, FFT calculations, and all the analysis used to determine what kind of vibrations 
