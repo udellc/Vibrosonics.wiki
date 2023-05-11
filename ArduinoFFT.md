@@ -7,7 +7,8 @@ This page covers the usage of the ArduinoFFT library in the Vibrosonics program 
 The ArduinoFFT library operates on two arrays essential to FFT processing: `vReal[]` and `vImag[]`.
 
 `vReal[]`:
-- This array contains the real components of the FFT calculation results, which is amplitude data at frequency indexes (e.g. the value at index 40 of `vReal[]` would be the amplitude/magnitude of whichever frequency bin was at index 40 of the input). Note that the second half of this array contains negative values, and only the magnitudes in the first half are used for analysis and calculations.
+- Initially, this array contains the raw audio data that is read in.
+- After FFT calculations, this array contains the real components of the FFT calculation results, which is amplitude data at frequency indexes (e.g. the value at index 40 of `vReal[]` would be the amplitude/magnitude of whichever frequency bin was at index 40 of the input). Note that the second half of this array contains negative values, and only the magnitudes in the first half are used for analysis and calculations.
 - The information from this array is what is used from the FFT results at the time of writing.
 
 `vImag[]`:
