@@ -41,7 +41,7 @@ FFT.ComplexToMagnitude();
 ```
 
 - `DCRemoval()` removes the DC term from the rest of the signal. The DC term is a 0th frequency component of the input which contains the average of all the amplitude values in the sampling window, but this value can interfere with FFT calculations by diluting them.
-- `Windowing()` applies a window function to the input, which is a mathematical function that alters sample data most prominently at the beginning and end of the window and tapers off towards the middle. This is to ensure a relatively smooth transition amplitude between sample windows, as harsh transitions can cause audio issues. `FFT_WIN_TYP_HAMMING` refers to the type of window function used, which is a [Hamming](https://en.wikipedia.org/wiki/Window_function#Hann_and_Hamming_windows) window in this case. Different window presets are available as part of the ArduinoFFT library and can be seen on their github page.
+- `Windowing()` applies a window function to the input, which is a mathematical function that alters sample data most prominently at the beginning and end of the window and tapers off towards the middle. This is to ensure a relatively smooth amplitude transition between sample windows, as harsh transitions can cause audio issues. `FFT_WIN_TYP_HAMMING` refers to the type of window function used, which is a [Hamming](https://en.wikipedia.org/wiki/Window_function#Hann_and_Hamming_windows) window in this case. Different window presets are available as part of the ArduinoFFT library and can be seen on their github page.
 - `Compute()` does magical FFT calculations.
 - `ComplexToMagnitude()` are more magical FFT calculations that leave `vReal[]` with the desired frequency band and magnitude pairs.
 
