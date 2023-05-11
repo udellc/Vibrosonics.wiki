@@ -60,19 +60,22 @@ Now, use your favorite text editor (*very* preferably with a find and replace al
 
 - In *~\arduinoFFT\src\arduinoFFT.h* and  *~\arduinoFFT\src\arduinoFFT.cpp*, find all instances of `double` and replace them with `float`. Processing power overhead was a potential concern in the project, so this was done for efficiency reasons.
 
-- OPTIONAL FOR DEVELOPING STEREO OUTPUT: In *~\Mozzi-master\audio_config.h*, comment #define AUDIO_CHANNELS MONO, and un-comment #define AUDIO_CHANNELS STEREO to match the image below. This is to allow for control of the output of both stereo audio channels in the program.
+- **Optional Step if Developing Stereo Output, not needed otherwise**: In *~\Mozzi-master\audio_config.h*, comment #define AUDIO_CHANNELS MONO, and un-comment #define AUDIO_CHANNELS STEREO to match the image below. This is to allow for control of the output of both stereo audio channels in the program.
 <p align="center">
 
   <img width="597" height="80" src="https://user-images.githubusercontent.com/63334472/232584039-59d92d84-159a-42ba-ab8c-2f4c17b05f1d.png">
 </p>
 
 
-### IDE Use
+## IDE Use
 Using the Arduino IDE is fairly simple. It is similar to most other software IDEs, except that this one allows for flashing (uploading your code to) the plugged-in hardware.
 
 - Clicking the check-mark button in the upper-left pressing CONTROL + R will compile the code.
 - Clicking the right-facing arrow button in the upper-left or pressing CONTROL + U will both compile the code and flash it to the hardware.
 
-![image](https://user-images.githubusercontent.com/63334472/234099092-b2be5439-e544-4384-8f8c-de9c07dc6d5b.png)
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/63334472/234099092-b2be5439-e544-4384-8f8c-de9c07dc6d5b.png">
+</p>
+
 
 
