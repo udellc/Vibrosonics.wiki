@@ -11,3 +11,4 @@
 **Vibrosonics Program Details**
 * [Program Overview](https://github.com/udellc/Vibrosonics/wiki/Program-Overview)
 * [Code Documentaion](https://github.com/udellc/Vibrosonics/wiki/Code-Documentation)
+* [Clicking or Crackling Audio Output](https://github.com/udellc/Vibrosonics/wiki/Clicking-Crackling-Audio-Output)
