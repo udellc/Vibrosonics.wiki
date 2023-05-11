@@ -25,7 +25,20 @@ After running through `setup()` and going into the `audioHook()` contained in th
 
 ## updateControl()
 
-* The purpose of this loop is to contain the all code that modifies the amplitude multipliers and frequency for every additive synthesis component (waveforms) in `updateAudio()` that constitute the final carrier wave.
-* Therefore, the inside of this loop is where nearly all of the code is run. Steps 1-5 of the overview and more all take place in this loop. Hence, it is significantly more costly than `updateAudio()`, and it runs at a frequency defined by `CONTROL_RATE` at 64Hz, which is significantly lower than the 32768Hz of `updateAudio()`.
+* The purpose of this loop is to contain the all code that modifies the amplitude multipliers and frequency for every additive synthesis component (output waveforms/slices) in `updateAudio()` that constitute the final carrier wave.
 
-* The aforementioned steps do not all occur sequentially in a single iteration of the loop, however. In order to reduce processor load and prevent clicking noises, only some functions are run during each walk through the loop. Which functions get called are determined by 
+* Therefore, the inside of this loop is where nearly all of the code is run. Steps 1-5 of the overview and more all take place in this loop. Hence, it is significantly more costly than `updateAudio()`, and so it runs at a frequency defined by `CONTROL_RATE` at 64Hz, which is significantly lower than the 32768Hz of `updateAudio()`.
+
+* The aforementioned steps do not all occur sequentially in a single iteration of the loop, however. In order to reduce processor load and prevent clicking noises, only some functions are run during each walk through the loop. Which functions get called are determined by the current state of the `nextProcess` integer, which gets incremented every time `updateControl()` runs. The table below can be consulted for a rundown of states.
+
+| `nextProcess` state | Code Executed | Brief Explanation |
+|---------------------|---------------|-------------------|
+| < numProcessForSampling<img width=40/> |  `recordSample()` called | `updateControl()` loops will fill the next window until it is full, at which point the next state is reached. |
+| == numTotalProcesses - 2 | `FFT.DCRemoval()`, `FFT.Windowing` called | Preparing for FFT calculations.|
+| == numTotalProcesses - 1 | `FFT.Compute()`, `FFT.ComplexToMagnitude`, `breadslicer()`, `frequencyMaxAmplitudeDelta()` called | Performing FFT calculations to reach frequency bin-amplitude array. Associates bins with slices. Calculates average amplitude for each slice. Finds largest amplitude change from last window to current window for transient amplitude handling.|
+| == FADE_RATE - 1 | `mapFreqAmplitudes()` called | Maps the average amplitudes to the output waveforms/slices.|
+| N/A | `smoothenTransition()` called | Runs on every loop. Smoothing function to reduce clicking noises from large sudden amplitude changes in the output.|
+
+Eventually, `nextProcess` is reset through this line:
+
+`if ((updateCount == 0 || updateCount == sampleTime - 1) && updateCount != CONTROL_RATE - 1) { nextProcess = 0; }`
