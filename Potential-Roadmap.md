@@ -1,0 +1,15 @@
+This page lists several potential avenues of improvement for the Vibrosonics program.
+
+# Retiring the Use of Mozzi
+
+Currently, in the repository, there exists an interrupt-driven implementation that is intended to give the same functionality without the use of the Mozzi library. Whilst it is a powerful and relatively versatile library for sound output, it also was not designed for this specific application and comes with its own set of working constraints on top of inherently consuming a considerable amount of processor overhead. Constructing a native way of doing sound output would likely lead to better performance and less convoluted code.
+
+# Supporting Stereo I/O
+
+The current iteration of the program only supports mono input and output, and will only produce sound on the left side of a stereo output. Adding support for Stereo would make this considerably more versatile as a product.
+
+# General Fine-tuning of Output
+
+In addition to just general experimentation with existing breadslicer parameters to see how output is affected, there are some potential approaches to improve the functionality of the product. One may be to include different preset settings for different types of music or even just environmental sound wherein the breadslicer slices are placed at frequencies to be more reflective of the different frequencies involved in that type of audio input.
+
+Genuine, consistent, and good feature recognition in analysis is another potential route, but in the experience of this development year, some of these features (especially singing) may be too much of an ask on a microcontroller in addition to being conceptually complex in general. Perhaps some microcontroller AI implentation could work, but that's almost another field entirely.
