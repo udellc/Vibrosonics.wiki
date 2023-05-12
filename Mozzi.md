@@ -38,4 +38,4 @@ The purpose of utilizing these two loops rather than one is to spread the labor 
 
 ## updateControl()
 * This loop should contain anything that makes active modifications to the variables used to calculate the output wave values in `updateAudio()`.
-* In the case of this particular project, this includes: taking audio samples, FFT calculations, and all the analysis used to determine what kind of vibrations 
+* In the case of this particular project, this includes: taking audio samples, FFT calculations, and all the analysis used to determine what kind of vibrations to output.
