@@ -23,6 +23,10 @@ The above image illustrates the raw concept of the breadslicer. Do remember that
 
 After running through `setup()` and going into the `audioHook()` contained in the default Arduino `loop()`, the program can effectively be thought of as running two nearly concurrent loops: `updateControl()` and `updateAudio()`. All non-initialization related code is run in those two loops, and the vast majority of it is in the former.
 
+<p align="center">
+  <img src="https://github.com/udellc/Vibrosonics/assets/63334472/b601e0f7-219c-4b92-8df9-fcc46b90b615">
+</p>
+
 ## updateControl()
 
 * The purpose of this loop is to contain the all code that modifies the amplitude multipliers and frequency for every additive synthesis component (output waveforms/slices) in `updateAudio()` that constitute the final carrier wave.
@@ -39,6 +43,35 @@ After running through `setup()` and going into the `audioHook()` contained in th
 | == FADE_RATE - 1 | `mapFreqAmplitudes()` called | Maps the average amplitudes to the output waveforms/slices.|
 | N/A | `smoothenTransition()` called | Runs on every loop. Smoothing function to reduce clicking noises from large sudden amplitude changes in the output.|
 
-Eventually, `nextProcess` is reset through this line:
+Eventually, `nextProcess` is reset through these lines:
 
-`if ((updateCount == 0 || updateCount == sampleTime - 1) && updateCount != CONTROL_RATE - 1) { nextProcess = 0; }`
+```
+if (updateCount >= CONTROL_RATE) {
+    updateCount = 0;
+    audioSamplingSessionsCount = 0;
+  }
+
+if ((updateCount == 0 || updateCount == sampleTime - 1) && updateCount != CONTROL_RATE - 1) { nextProcess = 0; }
+```
+
+## updateAudio()
+
+This function is small and runs at the extremely fast 32768Hz. It is responsible for constantly sending info to the ring buffer which sends output data to the hardware.
+
+```
+AudioOutput_t updateAudio() {
+  long longCarrierLeft = 0;    // stores the carrier wave for the left channel
+
+
+  for (int i = 0; i < numWaves; i++) {
+    // summing sine waves into a "long" carrier wave
+    longCarrierLeft += amplitudeGains[i] * aSinL[i].next();
+
+  }
+  // bit shift down to appropriate range (0-255)
+  return MonoOutput::from8Bit(int8_t(longCarrierLeft >> 8));
+
+}
+```
+
+Functionally, all it's doing is adding together the output waveforms/slices to form a single carrier wave with all the sound characteristics of its components (a.k.a additive synthesis). Then, it does a sanity check with `from8Bit()` to make sure the final value is within the proper range of 0-255, and then returns it to the implicit ring buffer.
