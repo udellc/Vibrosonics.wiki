@@ -74,4 +74,4 @@ AudioOutput_t updateAudio() {
 }
 ```
 
-Functionally, all it's doing is adding together the output waveforms/slices to form a single carrier wave with all the sound characteristics of its components (a.k.a additive synthesis). Then, it does a sanity check with `from8Bit()` to make sure the final value is within the proper range of 0-255, and then returns it to the implicit ring buffer.
+Functionally, all it's doing is adding together the output waveforms/slices to form a single carrier wave with all the sound characteristics of its components (a.k.a additive synthesis). Then, it does a sanity check with `from8Bit()` to make sure the final value is within the proper range of 0-255, and then returns it to the implicit Mozzi ring buffer.
