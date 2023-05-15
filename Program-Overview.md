@@ -55,7 +55,22 @@ if ((updateCount == 0 || updateCount == sampleTime - 1) && updateCount != CONTRO
 ```
 ### The Math and Implications Behind `CONTROL_RATE`
 
-Below is what is written in a block comment at the top of the main [Vibrosonics.ino](https://github.com/udellc/Vibrosonics/blob/main/Source%20code/Vibrosonics/Vibrosonics.ino) file. It contains more detailed math behind the concepts explained immediately above. It's important to understand when working with this file, so it will be included on this page as well.
+Unfortunately, setting `CONTROL_RATE` is not completely straightforward. A working `CONTROL_RATE` value (e.g. one that does not produce audio glitches) is mathematically is tied to both `SAMPLE_RATE` and the `FFT_WINDOW_SIZE`, as can be seen in the code snippet below.
+
+```
+#define SAMPLES_PER_SEC 32  // The number of FFT transforms done per second, this MUST be a power of 2. A higher value results in a higher frequency resolution but also increases delay
+
+...
+#define FFT_WINDOW_SIZE int(pow(2, 12 - log(SAMPLES_PER_SEC) / log(2))) // the FFT window size and number of audio samples for ideal performance, this MUST be a power of 2
+                                                                        // 2^(12 - log_base2(SAMPLES_PER_SEC)) = 64 for 64/s, 128 for 32/s, 256 for 16/s, 512 for 8/s
+
+#define CONTROL_RATE int(pow(2, 5 + log(SAMPLES_PER_SEC) / log(2))) // Update control cycles per second for ideal performance, this MUST be a power of 2
+                                                                    // 2^(5 + log_base2(SAMPLES_PER_SEC)) = 2048 for 64/s, 1024 for 32/s, 512 for 16/s, 256 for 8/s
+```
+
+Because `updateControl()` is on a strict timer and contains the FFT analysis functions, these other two FFT-related variables have an impact on how high the `CONTROL_RATE` can be. A larger window size will obviously take longer to fill, and a higher sampling rate will create more FFT calculations to process, which also takes up more time. One should keep these relationships in mind when adjusting any of these values.
+
+Below is what is written in a block comment at the top of the main [Vibrosonics.ino](https://github.com/udellc/Vibrosonics/blob/main/Source%20code/Vibrosonics/Vibrosonics.ino) file. It contains more detailed math on how the `nextProcess` states were chosen. explained immediately above. It's important to understand when working with this file, so it will be included on this page as well.
 
 
 * This code uses the Mozzi library for audio synthesis, and it needs to have control over when certain processes are done, to consistently call updateAudio() @AUDIO_RATE times per second, which is done to fill the circular audio output buffer. 
