@@ -2,7 +2,7 @@ This page lists several potential avenues of improvement for the Vibrosonics pro
 
 # Retiring the Use of Mozzi
 
-Currently, in the repository, there exists an interrupt-driven implementation that is intended to give the same functionality without the use of the Mozzi library. Whilst it is a powerful and relatively versatile library for sound output, it also was not designed for this specific application and comes with its own set of working constraints on top of inherently consuming a considerable amount of processor overhead. Constructing a native way of doing sound output would likely lead to better performance and less convoluted code.
+Currently, in the repository, there exists an interrupt-driven implementation that is intended to give the same functionality without the use of the Mozzi library. Whilst Mozzi is a powerful and relatively versatile library for sound output, it also was not designed for this specific application and comes with its own set of working constraints on top of inherently consuming a considerable amount of processor overhead. Constructing a native way of doing sound output would likely lead to better performance and less convoluted code.
 
 # Supporting Stereo I/O
 
