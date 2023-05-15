@@ -6,7 +6,7 @@ Currently, in the repository, there exists an interrupt-driven implementation th
 
 # Supporting Stereo I/O
 
-The current iteration of the program only supports mono input and output, and will only produce sound on the left side of a stereo output. Adding support for Stereo would make this considerably more versatile as a product. There are some remnants of experimenting with this in the code, hence why some variable names include a left and right version.
+The current iteration of the program only supports mono input and output, and will only produce sound on the left side of a stereo output. Adding support for Stereo would make this considerably more versatile as a product. There are some remnants of experimenting with this in the code, which is why some variable names include a left and right version.
 
 # General Fine-tuning of Output
 
