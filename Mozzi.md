@@ -24,8 +24,10 @@ The other important method used is the `.next()` function, which simply returns 
 
 `carrier = 2 * aSin1.next();`
 
-is a line of code wherein the carrier (output) wave amplitude value for this loop cycle would be equal to the result of `aSin1`'s next index value multiplied by two. Recall, however, that the amplitude of any given point on a wave must remain between -127 and 127. When this limit is exceeded, it is necessary to use left bit-wise operations (and not normal division, as will be explained later) to keep the result within the acceptable range while maintaining the shape of the wave. This is a common occurrence in this project as the the carrier used in the Vibrosonics code is generally going to be the sum of several waves (a process called additive synthesis).
+is a line of code wherein the carrier (output) wave amplitude value for this loop cycle would be equal to the result of `aSin1`'s next index value multiplied by two. Note that the maximum allowed amplitude value in this library is 255. When this limit is exceeded, it is necessary to use right bit-shifting (and not normal division, as will be explained later) to keep the result within the acceptable range while maintaining the shape of the wave. This is a common occurrence in this project as the the carrier wave used in the Vibrosonics code is going to consist of several waves added together (a process called additive synthesis), an example of which can be seen below.
 
+
+`carrier = (amplitudeMultiplier1 * wave1.next()) + (amplitudeMultiplier2 * wave2.next()) + ...`
 
 
 ### New Program Flow
@@ -37,5 +39,29 @@ The purpose of utilizing these two loops rather than one is to spread the labor 
 ![image](https://user-images.githubusercontent.com/63334472/232298623-fca37124-9029-4c30-a30e-139a820a0eca.png)
 
 ## updateControl()
-* This loop should contain anything that makes active modifications to the variables used to calculate the output wave values in `updateAudio()`.
-* In the case of this particular project, this includes: taking audio samples, FFT calculations, and all the analysis used to determine what kind of vibrations to output.
+* Runs at `CONTROL_RATE` times per second. This should be a power of 2 for calculation simplicity and therefore processing efficiency.
+* This loop should contain anything that makes active modifications to the variables used to calculate the output wave values in `updateAudio()`. This is going to be most of the code.
+* A higher `CONTROL_RATE` will make the output more responsive, because the analysis will update the amplitude modifier values in `updateAudio()` more frequently. However, this costs additional processing power, and if set too high, will cause audio glitches. `updateControl()` must complete within a certain amount of time to prevent audio glitches.
+* In the case of this particular project, this includes: taking audio samples, FFT calculations, and all the analysis used to determine what kind of vibrations to output. `updateControl()` handles all the code responsible for modifying the amplitude multiplier numbers used in `updateAudio()` to calculate the output.
+
+## updateAudio()
+* Runs at `AUDIO_RATE` times per second (default is 32768Hz on the ESP32).
+* This loop should only contain the immediate variables and equations needed to perform math directly on the carrier/output wave due to how fast it runs. Otherwise, audio glitches may occur.
+* In the case of this particular project, this loop takes the amplitude multiplier values spit out from all the analysis code in `updateControl()` and performs additive synthesis with them to reflect each major sound component in the single carrier/output wave, which is then output at the return statement.
+* The return value of this loop comprises the output. This should be a value between 0 and 255, which is a measure of amplitude at that particular point in time.
+* In order to keep the range between 0-255, bits are shifted to the left until the carrier wave's amplitude value is within those values. Bit shifting is highly preferable as opposed to division because of how much more efficient it is.
+
+```
+AudioOutput_t updateAudio() {
+  long longCarrierLeft = 0;   
+
+  for (int i = 0; i < numWaves; i++) {
+    // summing sine waves into a "long" carrier wave
+    longCarrierLeft += amplitudeGains[i] * aSinL[i].next();
+  }
+  // bit shift down to appropriate range (0-255)
+  return MonoOutput::from8Bit(int8_t(longCarrierLeft >> 8));
+}
+```
+
+As can be seen in the code above, `updateAudio()` only contains the equations that are used to determine the value of the `longCarrierLeft` carrier wave. This involves multiplying each component wave by their respective amplitude multiplier determined from `updateControl()`, performing additive synthesis (a.k.a summing each component wave), and then using a bit shift function that performs right bit-shifts on `longCarrierLeft` until its amplitude value is within 255. The carrier value is then returned to be placed in the output buffer array to be output.
