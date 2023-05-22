@@ -2,7 +2,7 @@ This page lists several potential avenues of improvement for the Vibrosonics pro
 
 # Code Optimization
 
-Given that a higher `CONTROL_RATE` directly makes the software more responsive to input, finding ways to optimize the code by restructuring logic or using simpler but still effective math could directly improve the usability and quality of the product. Potentially the most fruitful way of approaching this is in the next point, however.
+Given that a higher `CONTROL_RATE` directly makes the software more responsive to input, finding ways to optimize the code by restructuring logic or using simpler but still effective math could directly improve the usability and quality of the product. Potentially the most fruitful way of approaching this is brought up in the next point, however.
 
 # Alternatively, Retiring the Use of Mozzi
 
