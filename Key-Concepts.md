@@ -22,25 +22,25 @@ An essential point to keep in mind when working with frequency is that the frequ
  
 # Fast Fourier Transformations (FFTs)
 
-Virtually all real sound is more complex than the simple sine wave displayed earlier. This is because they are the result of any number of simpler waves summed together, which can make viewing certain aspects of the audio signal (such as the amplitude of a particular frequency component) difficult. 
+Virtually all real sound is more complex than the simple sine wave displayed earlier. This is because they are the result of any number of simpler waves summed together, which can make viewing certain aspects of the audio signal (such as the amplitude/volume of a particular frequency/pitch component inside of the complex wave) difficult. 
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/63334472/233787262-6ede85c8-d58e-402d-aa46-51703202872c.png" width="400" height="300"/>
   <img src="https://user-images.githubusercontent.com/63334472/233787308-d0cba67c-22f1-4e6a-b26d-09441d27cdd7.png" width="400" height="300"/> 
 </p>
 
-To work around this, a fast Fourier transform (commonly referred to as an FFT) is applied to the signal. Putting it shortly, this is a mathematical operation that converts the signal from its time domain to a frequency domain. The resulting data is, when graphed, a frequency to amplitude plot rather than the time to amplitude plots shown earlier. 
+To work around this, a fast Fourier transform (commonly referred to as an FFT) is applied to the signal. Putting it shortly, this is a mathematical operation that converts the signal from its time domain to a frequency domain. The resulting data is, when graphed, a frequency to amplitude plot rather than the time to amplitude plots shown earlier.
 
 <p align="center">
   <img width="750" height="550" src="https://user-images.githubusercontent.com/63334472/233787859-a20cf03e-2ee1-4d84-9e91-575338c2012b.png">
 </p>
 
 
-Wikipedia once again provides a good illustration. As can be seen in the resulting bottom graph, it is now easy to determine which sound frequencies were present in the signal and at what volumes.
+Wikipedia once again provides a good illustration. As can be seen in the resulting bottom graph, it is now easy to determine which sound frequencies were present in the signal and at what volumes. An FFT effectively splits a complex wave into some of its simpler wave components, which makes it easier to look at the amplitude of a particular frequency.
 
 Because the ArduinoFFT library is used for this specific process in the program, it is not strictly necessary to have a full in-depth understanding of the math behind FFTs. However, it may be highly helpful to do some additional research on audio signal processing depending on what characteristics of sound one may wish to examine (such as a centroid's relation to the brightness of a sound).
 
-As a side note, In this project, an audio signal is constructed and output as part of the program. This is done through constructing a number of waves, modifying them to fit a particular frequency and volume, and then adding them all together into a single carrier wave that contains the characteristics of its components. The act of adding these waves together to form a single one is a process referred to as additive synthesis.
+As a side note, in this project, an audio signal is constructed and output as part of the program. This is done through constructing a number of waves, modifying them to fit a particular frequency and volume, and then adding them all together into a single carrier wave that contains the characteristics of its components. The act of adding these waves together to form a single one is a process referred to as additive synthesis.
 
 # Digital Audio Processing Basics
 
