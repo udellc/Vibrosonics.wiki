@@ -8,7 +8,7 @@
 
 ### Constructing the Output
 
-To begin creating custom audio output, one must first emulate a sound wave. This can be accomplished by declaring an `Oscil` object, which can then be loaded with a wave table. A wave table is simply an array of integer values that represent the amplitude data of a wave. They can be thought of as the Y-values of a sinusoidal wave plotted on an X/Y graph. As the program loops, each indexed array value becomes an output value, which is how the wave as a whole gets output over (a very short amount of) time. The array values cover a singular period of the wave, and there are a number of different preset tables for different wave shapes. Note that the values in these tables range from -127 to 127, meaning that the amplitude/volume scale of a generated wave is limited to this range. This is important to keep in mind for later on.
+To begin creating custom audio output, one must first emulate a sound wave. This can be accomplished by declaring an `Oscil` object, which can then be loaded with a wave table. A wave table is simply an array of integer values that represent the amplitude data of a wave. They can be thought of as the Y-values of a sinusoidal wave plotted on an X/Y graph. As the program loops, each indexed array value becomes an output value, which is how the wave as a whole gets output over (a very short amount of) time. The array values cover a singular period of the wave, and there are a number of different preset tables for different wave shapes. It may be helpful to remember that the values in these tables range from -127 to 127 by default.
 
 For this program, basic sine wave tables are used. The declaration of a basic `Oscil` object named `aSin1` containing a sine wave looks like this: 
 
