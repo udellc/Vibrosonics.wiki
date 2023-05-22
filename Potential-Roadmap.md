@@ -1,6 +1,10 @@
 This page lists several potential avenues of improvement for the Vibrosonics program.
 
-# Retiring the Use of Mozzi
+# Code Optimization
+
+Given that a higher `CONTROL_RATE` directly makes the software more responsive to input, finding ways to optimize the code by restructuring logic or using simpler but still effective math could directly improve the usability and quality of the product. Potentially the most fruitful way of approaching this is in the next point, however.
+
+# Alternatively, Retiring the Use of Mozzi
 
 Currently, in the repository, there exists an interrupt-driven implementation that is intended to give the same functionality without the use of the Mozzi library. Whilst Mozzi is a powerful and relatively versatile library for sound output, it also was not designed for this specific application and comes with its own set of working constraints on top of inherently consuming a considerable amount of processor overhead. Constructing a native way of doing sound output would likely lead to better performance and less convoluted code.
 
