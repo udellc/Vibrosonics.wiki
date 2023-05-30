@@ -1,6 +1,6 @@
 This page covers the basics of setting up and using Doxygen with the project files.
 
-[Doxygen](https://www.doxygen.nl/) is what is currently used to document the specifics of functions and global variables in the code. Doxygen is a tool that can generate documentation as a webpage from annotated/tagged code.
+[Doxygen](https://www.doxygen.nl/) is what is currently used to document the specifics of functions and global variables in the code. Doxygen is a tool that can generate documentation as an HTML webpage from annotated/tagged code.
 
 # Installation
 
@@ -49,7 +49,11 @@ If, for any reason, Doxygen needs to be configured manually, these are the chang
 
 Optionally, if it is not desired for Doxygen to generate LaTeX files in addition to the HTML webpage files, that option can be unchecked under *Wizard -> Output*.
 
-Finally, to run Doxygen, go to the "Run" tab and click the "Run Doxygen" button. The "Show HTML Output" button is handy for quickly seeing the resulting documentation.
+Finally, to run Doxygen, go to the "Run" tab and click the "Run Doxygen" button. This will generate a file named `html` within the chosen destination directory. The contents of this folder are all of the components of the documentation webpage. The "Show HTML Output" button will open that webpage in a browser, and it is handy for quickly viewing the resulting documentation.
+
+## Updating the Github Pages Site
+
+The main repository contains a branch named `gh-pages`, which is configured under the repository settings to act as the source of the website files that the github page with all the code documentation is based on. To update the website, simply the push the newly generated contents of the `html` folder onto the branch.
 
 # Basic Doxygen Annotation and Syntax
 
@@ -57,7 +61,7 @@ For Doxygen to parse and document the code, it must first be properly tagged. Mo
 
 ## Including the File
 
-Include this comment at the top of the file so that Doxygen can recognize that it is to be parsed:
+Include this comment at the top of the file, with "fileName" swapped to the name of the file, so that Doxygen can recognize that it is to be parsed:
 ```
 /**@file fileName.ino */
 ```
