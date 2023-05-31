@@ -119,7 +119,7 @@ A fundamental aspect of this project is how exactly an audio signal input gets t
 * This system of creating different slices of frequency bands is presumably why the system is called a "breadslicer."
 * Now, average the amplitudes for every significant frequency component located within these 6 big frequency bins/slices.
 * With these average amplitude values for each slice, multiply the amplitude of of each output wave slice by their relative step. Meaning, the lowest frequency slice of the input goes to the lowest frequency output wave, the second lowest frequency slice goes to the second lowest frequency output wave, and so on.
-* All of the output waves/slices now contain the some of the relative characteristics of components of the audio input. Add them together into a single complex wave and output, and hopefully the vibrations are recognizable.
+* All of the output waves/slices now contain the some of the relative frequency and amplitude characteristics of components of the audio input. Add them together into a single complex wave and output, and hopefully the vibrations are recognizable.
 
 <p align="center">
   <img src="https://github.com/udellc/Vibrosonics/assets/63334472/c5ec4b1e-25b7-46ac-ac7b-51c65a3a61af">
