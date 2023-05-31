@@ -99,3 +99,30 @@ Recall that the max digital frequency is half of the sampling rate, and the numb
 Thus, with a window size of 512, the FFT results in 256 bins that represent a frequency range of 16Hz each, going all the way up to 4096Hz. With a window size of 256, the result is instead 128 bins with a range of 32Hz each. As can be seen, with a larger window size, there are more bins with a tighter frequency range per bin, allowing for a more specific pinpointing of amplitude data at a particular frequency. 
 
 The particular values chosen in the actual program are explained in the program overview, but the general rationale behind why any particular value was chosen is essentially going to be because it provided the best compromise when testing between performance/responsiveness and how much processing power is required at those values.
+
+# Things to Note in This Application of Digial Sound Processing
+* The goal of this project is to create vibrations in the bass shaker, not to play sounds out of its speaker. This means the frequency range of the audio signal output is severely limited compared to that of audible sounds in general. This range is approximately from 10-200Hz from prior experimentation. Always check to make sure the bass shaker isn't playing audible noises.
+* The job of the programmers is therefore to take information from the input audio signal, and pass enough of it along to this vibrational output to make it recognizably resemble the audio input. This can be difficult under the constraints of the narrow range of available frequencies in the output compared to the relatively massive audible frequency range humans can normally hear.
+* A high level overview of the method used in the project to accomplish this is described in the section immediately below.
+
+# Get That Bread(slicer)
+
+A fundamental aspect of this project is how exactly an audio signal input gets turned into a vibrational output. To that end, the project utilizes a concept that has been repeatedly referred to as the "bread slicer" over its lifespan. No clue if that's an actual audio term, because Google didn't return much there, but that's what it's been called.
+
+* Recall how any realistic, complex looking sound wave is the sum of any number of ordinarily shaped basic sine or cosine waves, and to create a complex sound signal, one can add together a number of simpler waves in a process referred to as additive synthesis.
+* To create a complex vibrational output through the bass shaker that is reflective of the input audio, the process of additive synthesis can be used.
+* Lets say the program has created 6 basic sine waves, like in the Mozzi implementation of the Vibrosonics program. This means 6 waves can be tuned in frequency and amplitude/volume to construct an output that recognizably resembles the input audio.
+* Each of the 6 waves can now represent a component of the input audio. If those are added together, then the vibrational output ought to feel something like the audio input.
+* The audio input has many, many components, however. How can they be represented in 6 waves? Representing all components is obviously infeasible.
+* With the 6 waves, create 6 output "slices" at different steps of vibrational frequencies (e.g. wave 1/slice 1 could output at 12Hz, wave 2/slice 2 could represent 27Hz, etc.)
+* Recall how, after FFT calculations, frequencies are represented in the first half of the window array as bins of a set range. Now, create 6 "slices" at different steps of audio frequencies. This is like creating 6 big frequency bins. Remember that, however, pitch scales logarithmically, so the slicers at higher steps of audio frequencies should contain more bins and therefore a greater frequency range. In the Vibrosonics programs, a curve equation is used to assign these slices rather than a linear one for that reason.
+* This system of creating different slices of frequency bands is presumably why the system is called a "breadslicer."
+* Now, average the amplitudes for every significant frequency component located within these 6 big frequency bins/slices.
+* With these average amplitude values for each slice, multiply the amplitude of of each output wave slice by their relative step. Meaning, the lowest frequency slice of the input goes to the lowest frequency output wave, the second lowest frequency slice goes to the second lowest frequency output wave, and so on.
+* All of the output waves/slices now contain the some of the relative characteristics of components of the audio input. Add them together into a single complex wave and output, and hopefully the vibrations are recognizable.
+
+<p align="center">
+  <img src="https://github.com/udellc/Vibrosonics/assets/63334472/c5ec4b1e-25b7-46ac-ac7b-51c65a3a61af">
+</p>
+
+The above image illustrates the raw concept of the breadslicer. Do remember that, as stated earlier, groups of frequency bins are generally associated with any given slice, not just one, as the amplitude value associated with any output slice is an average of a whole frequency range in an input slice. Additionally, the numbers used for the sake of example, so they are not necessarily completely accurate to what may be being used in the program.
