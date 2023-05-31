@@ -4,6 +4,12 @@ This page is intended to give a higher-level overview of the program flow and ke
 
 Because the direction of the project appears to be shifting towards an implementation that purposely moves away from Mozzi for more efficient code, understanding the Mozzi implementation in-depth may not be completely necessary unless work is intended to be done on this program.
 
+# Digital Audio Processing Values:
+
+The sampling rate is currently set to 10000Hz for calculation simplicity with regards to time and to ensure frequencies of at last up to 4096Hz can be accurately recorded. With the assigned window size of 128, this ends up with bins with a frequency range of approximately 78-79Hz each.
+
+More info on the specifics of the window size are given later on this page.
+
 # General Program Functionality
 
 This section describes at a very high level what the program is accomplishing. Keep in mind that the actual logical flow of the program differs somewhat from the more intuitive order presented below and some steps related to fine-tuning are missing. But, this is effectively how audio data is pipelined through the program.
@@ -12,16 +18,19 @@ After initializing necessary values in `setup()`:
 
 1. **Sampling:** The program listens for audio signal input, and then fills the window array `vReal[]` with data. Some filtering is applied to discard garbage inputs.
 2. **FFT calculations:** Fast Fourier Transform functions from the ArduinoFFT library are applied to the window to convert the raw time domain amplitude data to a set of frequency bins. This is in preparation for further analysis.
-3. **Analysis:** An "breadslicer" algorithm scans through the FFT bins in the recorded window. The breadslicer is essentially a set number (given by DEFAULT_NUM_WAVES) of "slices," a.k.a Mozzi output waveforms, that will be added together to form the final carrier waveform and outputted audio signal. These slices each represent a different frequency component of the output (e.g. slice 0 might be 12Hz, slice 1 25Hz, slice 2 42Hz, and so on). The the frequency bins are associated to a particular slice based on their relative frequency range to that of the slices. For instance, a bin with a low frequency range will be associated with a lower slice. The specific numbers depend on chosen options in the implementation. For each slice, the amplitude value of every bin associated with it (that is above a certain amplitude threshold) is averaged and used in the next step.
+3. **Analysis:** An "breadslicer" algorithm scans through the FFT bins in the recorded window. The breadslicer is essentially a set number (given by DEFAULT_NUM_WAVES) of "slices," a.k.a Mozzi output waveforms, that will be added together to form the final carrier waveform and outputted audio signal. These slices each represent a different frequency component of the output (e.g. slice 0 might be 12Hz, slice 1 25Hz, slice 2 42Hz, and so on). The the frequency bins are associated to a particular slice based on their relative frequency range to that of the slices. For instance, a bin with a low frequency range, such as 350Hz, will be associated with a lower slice. Something like 4000Hz would likely go to the highest slice. The specific numbers depend on chosen options/math in the implementation. For each slice, the amplitude value of every bin associated with it (that is above a certain amplitude threshold) is averaged and used in the next step.
 5. **Mapping to the output waves:** The average amplitude values for each slice are placed in an `amplitudeGains[]` array, whose indexes each correspond to a slice. These values are then used to modify the amplitudes of their respective output waveforms/slices, with some tuning involved.
 6. **Additive synthesis and output:** The output waveforms are added together into a singular carrier wave, and that wave is output as an audio signal to the transducer.
 
+Something to note on step 3: To be more specific about the frequency bins, the bins are actually also cut up into an identical number of "slices" during setup, with each slice containing a number of bins that represent a larger frequency range. Where the frequency of an audio signal falls within these slices of bins determines whic output waveform/slice it is associated with. Also, recall that pitch scales logarithmically, so the high pitched slices will contain a higher number of bins. This is why these slices are set along a curve in the program, rather than scaling linearly. 
 
 <p align="center">
   <img src="https://github.com/udellc/Vibrosonics/assets/63334472/c5ec4b1e-25b7-46ac-ac7b-51c65a3a61af">
 </p>
 
 The above image illustrates the raw concept of the breadslicer. Do remember that, as stated earlier, groups of frequency bins are generally associated with any given slice, not just one. Additionally, the numbers used for the sake of example, so they are not necessarily completely accurate to what may occur in the program.
+
+
 
 # Program Flow
 
@@ -59,7 +68,7 @@ if ((updateCount == 0 || updateCount == sampleTime - 1) && updateCount != CONTRO
 ```
 ### The Math and Implications Behind `CONTROL_RATE`
 
-Unfortunately, setting `CONTROL_RATE` is not completely straightforward. A working `CONTROL_RATE` value (e.g. one that does not produce audio glitches) is mathematically is tied to both `SAMPLE_RATE` and the `FFT_WINDOW_SIZE`, as can be seen in the code snippet below.
+Unfortunately, setting `CONTROL_RATE` is not completely straightforward. A working `CONTROL_RATE` value (e.g. one that does not produce audio glitches) is mathematically is tied to both `SAMPLE_RATE` and the `FFT_WINDOW_SIZE`, as can be seen in the code snippet below. In the current iteration of the code, these values are tuned as high as they can go without causing audio glitches.
 
 ```
 #define SAMPLES_PER_SEC 32  // The number of FFT transforms done per second, this MUST be a power of 2. A higher value results in a higher frequency resolution but also increases delay
