@@ -2,7 +2,7 @@ This page is intended to give a higher-level overview of the program flow and ke
 
 # Something to Note
 
-Because the direction of the project appears to be shifting towards an implementation that purposely moves away from Mozzi for more efficient code, understanding the Mozzi implementation in-depth may not be completely necessary.
+Because the direction of the project appears to be shifting towards an implementation that purposely moves away from Mozzi for more efficient code, understanding the Mozzi implementation in-depth may not be completely necessary unless work is intended to be done on this program.
 
 # General Program Functionality
 
