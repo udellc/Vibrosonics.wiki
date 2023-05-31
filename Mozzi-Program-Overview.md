@@ -18,19 +18,9 @@ After initializing necessary values in `setup()`:
 
 1. **Sampling:** The program listens for audio signal input, and then fills the window array `vReal[]` with data. Some filtering is applied to discard garbage inputs.
 2. **FFT calculations:** Fast Fourier Transform functions from the ArduinoFFT library are applied to the window to convert the raw time domain amplitude data to a set of frequency bins. This is in preparation for further analysis.
-3. **Analysis:** An "breadslicer" algorithm scans through the FFT bins in the recorded window. The breadslicer is essentially a set number (given by DEFAULT_NUM_WAVES) of "slices," a.k.a Mozzi output waveforms, that will be added together to form the final carrier waveform and outputted audio signal. These slices each represent a different frequency component of the output (e.g. slice 0 might be 12Hz, slice 1 25Hz, slice 2 42Hz, and so on). The the frequency bins are associated to a particular slice based on their relative frequency range to that of the slices. For instance, a bin with a low frequency range, such as 350Hz, will be associated with a lower slice. Something like 4000Hz would likely go to the highest slice. The specific numbers depend on chosen options/math in the implementation. For each slice, the amplitude value of every bin associated with it (that is above a certain amplitude threshold) is averaged and used in the next step.
+3. **Analysis:** The "breadslicer" algorithms. The number of slices to be made is given by `DEFAULT_NUM_WAVES`.
 5. **Mapping to the output waves:** The average amplitude values for each slice are placed in an `amplitudeGains[]` array, whose indexes each correspond to a slice. These values are then used to modify the amplitudes of their respective output waveforms/slices, with some tuning involved.
 6. **Additive synthesis and output:** The output waveforms are added together into a singular carrier wave, and that wave is output as an audio signal to the transducer.
-
-Something to note on step 3: To be more specific about the frequency bins, the bins are actually also cut up into an identical number of "slices" during setup, with each slice containing a number of bins that represent a larger frequency range. Where the frequency of an audio signal falls within these slices of bins determines which output waveform/slice it is associated with. Also, recall that pitch scales logarithmically, so the frequency bin slices for higher pitches will contain a larger number of bins. This is why these the bounds of each slice are set along a mathematical curve in the program rather than scaling linearly. 
-
-<p align="center">
-  <img src="https://github.com/udellc/Vibrosonics/assets/63334472/c5ec4b1e-25b7-46ac-ac7b-51c65a3a61af">
-</p>
-
-The above image illustrates the raw concept of the breadslicer. Do remember that, as stated earlier, groups of frequency bins are generally associated with any given slice, not just one. Additionally, the numbers used for the sake of example, so they are not necessarily completely accurate to what may occur in the program.
-
-
 
 # Program Flow
 
