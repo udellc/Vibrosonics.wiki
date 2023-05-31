@@ -98,7 +98,7 @@ Recall that the max digital frequency is half of the sampling rate, and the numb
 ```
 Thus, with a window size of 512, the FFT results in 256 bins that represent a frequency range of 16Hz each, going all the way up to 4096Hz. With a window size of 256, the result is instead 128 bins with a range of 32Hz each. As can be seen, with a larger window size, there are more bins with a tighter frequency range per bin, allowing for a more specific pinpointing of amplitude data at a particular frequency. 
 
-The particular values chosen in the actual program are explained in the program overview, but the general rationale behind why any particular value was chosen is essentially going to be because it provided the best compromise when testing between performance/responsiveness and how much processing power is required at those values.
+The particular values chosen in the actual program are looked at in the program overview, but the general rationale behind why any particular value was chosen is essentially going to be because it provided the best compromise when testing between performance/responsiveness and how much processing power is required at those values.
 
 # Things to Note in This Application of Digial Sound Processing
 * The goal of this project is to create vibrations in the bass shaker, not to play sounds out of its speaker. This means the frequency range of the audio signal output is severely limited compared to that of audible sounds in general. This range is approximately from 10-200Hz from prior experimentation. Always check to make sure the bass shaker isn't playing audible noises.
