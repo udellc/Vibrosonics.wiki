@@ -19,5 +19,5 @@ In contrast to the Mozzi implementation, the flow of this program is very simple
 3. The `vReal[]` amplitude values are weighed using the `vReal[]` amplitude values from the previous window to prevent sharp amplitude changes that could cause audio glitches.
 4. Breadslicer calculations take place and split the `vReal[]` frequency bins into slices using a logarithmic curve, which increases the number of bins as the frequency rises.
 5. The average amplitude values for each slice of frequency bins are mapped to their respective output waves, causing the waves to take on the input's relative volume properties.
-6. Audio is output.
+6. Audio is output (not quite working as of writing).
 7. repeat!
