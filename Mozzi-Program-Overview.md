@@ -1,5 +1,9 @@
 This page is intended to give a higher-level overview of the program flow and key-steps in the project code.
 
+# Something to Note
+
+Because the direction of the project appears to be shifting towards an implementation that purposely moves away from Mozzi for more efficient code, understanding the Mozzi implementation in-depth may not be completely necessary.
+
 # General Program Functionality
 
 This section describes at a very high level what the program is accomplishing. Keep in mind that the actual logical flow of the program differs somewhat from the more intuitive order presented below and some steps related to fine-tuning are missing. But, this is effectively how audio data is pipelined through the program.
