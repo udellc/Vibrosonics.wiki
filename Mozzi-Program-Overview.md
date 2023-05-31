@@ -6,7 +6,7 @@ Because the direction of the project appears to be shifting towards an implement
 
 # Digital Audio Processing Values:
 
-The sampling rate is currently set to 10000Hz for calculation simplicity with regards to time and to ensure frequencies of at last up to 4096Hz can be accurately recorded. With the assigned window size of 128, this ends up with bins with a frequency range of approximately 78-79Hz each.
+The sampling rate is currently set to 10000Hz for calculation simplicity with regards to time and to ensure frequencies of at least up to 4096Hz can be accurately recorded. With the assigned window size of 128, this ends up with bins with a frequency range of approximately 78-79Hz each.
 
 More info on the specifics of the window size are given later on this page.
 
