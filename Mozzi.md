@@ -1,4 +1,8 @@
+This page is intended to give an explanation on the fundamentals of using and understanding the Mozzi library.
 
+# Something to Note
+
+Because the new direction of the project appears to heavily favor moving away from the use of Mozzi to synthesize and output sound, it may not be necessary to learn about Mozzi in detail unless work is intended to be done on the Mozzi implementation of the Vibrosonics program.
 
 # What is This Library For?
 
